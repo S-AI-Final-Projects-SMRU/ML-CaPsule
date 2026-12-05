@@ -1,0 +1,18 @@
+test_fixed_stratified_manifest_is_disjoint_group_isolated_and_repeatable (test_split_manifest.TestDeterministicSplitManifest.test_fixed_stratified_manifest_is_disjoint_group_isolated_and_repeatable) ... ok
+test_overlapping_group_ids_rejected (test_split_manifest.TestDeterministicSplitManifest.test_overlapping_group_ids_rejected) ... ok
+test_overlapping_record_ids_rejected (test_split_manifest.TestDeterministicSplitManifest.test_overlapping_record_ids_rejected) ... ok
+test_timeseries_splits_are_chronological_and_reject_future_leakage (test_split_manifest.TestDeterministicSplitManifest.test_timeseries_splits_are_chronological_and_reject_future_leakage) ... FAIL
+
+======================================================================
+FAIL: test_timeseries_splits_are_chronological_and_reject_future_leakage (test_split_manifest.TestDeterministicSplitManifest.test_timeseries_splits_are_chronological_and_reject_future_leakage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arnabsaha/ML-CaPsule/course-labs/r41-t002/test_split_manifest.py", line 92, in test_timeseries_splits_are_chronological_and_reject_future_leakage
+    self.assertIn("Chronological", str(ctx.exception))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Chronological' not found in "Split 'test' is not chronologically ordered"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (failures=1)

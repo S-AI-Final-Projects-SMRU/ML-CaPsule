@@ -1,0 +1,42 @@
+{
+  "task_id": "R41-T002",
+  "seed": 41,
+  "isolation": {
+    "record_disjoint": true,
+    "group_isolated": true,
+    "chronological": false
+  },
+  "splits": {
+    "train": [
+      "rec-00",
+      "rec-01",
+      "rec-04",
+      "rec-05"
+    ],
+    "validation": [
+      "rec-02",
+      "rec-06"
+    ],
+    "test": [
+      "rec-03",
+      "rec-07"
+    ]
+  },
+  "group_assignment": {
+    "train": [
+      "grp-0",
+      "grp-1"
+    ],
+    "validation": [
+      "grp-2"
+    ],
+    "test": [
+      "grp-3"
+    ]
+  },
+  "counts": {
+    "train": 4,
+    "validation": 2,
+    "test": 2
+  }
+}

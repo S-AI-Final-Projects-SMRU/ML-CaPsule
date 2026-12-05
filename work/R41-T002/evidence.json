@@ -1,0 +1,126 @@
+{
+  "task_id": "R41-T002",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 8 rows are deterministic synthetic test inputs, NOT observations from the real Parkinson's voice features dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "rec-00",
+        "group_id": "grp-0",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-1",
+        "x1": 1,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-2",
+        "x1": 2,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-3",
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-0",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-1",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": "grp-2",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-3",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "preset_splits": {
+      "train": [
+        "rec-00",
+        "rec-01",
+        "rec-04",
+        "rec-05"
+      ],
+      "validation": [
+        "rec-02",
+        "rec-06"
+      ],
+      "test": [
+        "rec-03",
+        "rec-07"
+      ]
+    },
+    "seed": 41
+  },
+  "expected_vs_actual": {
+    "manifest_splits": {
+      "expected": {
+        "train": [
+          "rec-00",
+          "rec-01",
+          "rec-04",
+          "rec-05"
+        ],
+        "validation": [
+          "rec-02",
+          "rec-06"
+        ],
+        "test": [
+          "rec-03",
+          "rec-07"
+        ]
+      },
+      "actual": {
+        "train": [
+          "rec-00",
+          "rec-01",
+          "rec-04",
+          "rec-05"
+        ],
+        "validation": [
+          "rec-02",
+          "rec-06"
+        ],
+        "test": [
+          "rec-03",
+          "rec-07"
+        ]
+      }
+    },
+    "group_leakage_rejection": {
+      "expected_rejected": true,
+      "actual_error": "Group leakage detected between 'validation' and 'test': overlapping group_ids ['grp-2', 'grp-3']"
+    }
+  }
+}
