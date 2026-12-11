@@ -1,0 +1,153 @@
+{
+  "task_id": "R41-T007",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 8 rows are deterministic synthetic test inputs, NOT observations from the real Spotify Tracks dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "rec-00",
+        "group_id": "grp-0",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-1",
+        "x1": 1,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-2",
+        "x1": 2,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-3",
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-0",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-1",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": "grp-2",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-3",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "serialized_config": {
+      "algorithm": {
+        "decision_feature": "x1",
+        "name": "threshold_classifier",
+        "threshold": 3.5,
+        "tie_break": 0
+      },
+      "feature_order": [
+        "x1",
+        "x2"
+      ],
+      "schema_version": "1.0",
+      "seed": 41,
+      "splits": {
+        "test": [
+          "rec-03",
+          "rec-07"
+        ],
+        "train": [
+          "rec-00",
+          "rec-01",
+          "rec-04",
+          "rec-05"
+        ],
+        "validation": [
+          "rec-02",
+          "rec-06"
+        ]
+      }
+    }
+  },
+  "expected_vs_actual": {
+    "reload_matches_original": {
+      "expected": true,
+      "actual": true
+    },
+    "reconstructed_splits": {
+      "expected": {
+        "train": [
+          "rec-00",
+          "rec-01",
+          "rec-04",
+          "rec-05"
+        ],
+        "validation": [
+          "rec-02",
+          "rec-06"
+        ],
+        "test": [
+          "rec-03",
+          "rec-07"
+        ]
+      },
+      "actual": {
+        "train": [
+          "rec-00",
+          "rec-01",
+          "rec-04",
+          "rec-05"
+        ],
+        "validation": [
+          "rec-02",
+          "rec-06"
+        ],
+        "test": [
+          "rec-03",
+          "rec-07"
+        ]
+      }
+    },
+    "test_predictions": {
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        0,
+        1
+      ]
+    },
+    "test_accuracy": {
+      "expected": 1.0,
+      "actual": 1.0
+    }
+  }
+}
