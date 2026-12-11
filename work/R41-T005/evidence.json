@@ -1,0 +1,116 @@
+{
+  "task_id": "R41-T005",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 6 rows are a deterministic formula fixture (target = 2*x1 + 1), NOT observations from the real UCI Student Performance dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "r1",
+        "x1": 0,
+        "x2": 1,
+        "target": 1
+      },
+      {
+        "record_id": "r2",
+        "x1": 1,
+        "x2": 1,
+        "target": 3
+      },
+      {
+        "record_id": "r3",
+        "x1": 2,
+        "x2": 1,
+        "target": 5
+      },
+      {
+        "record_id": "r4",
+        "x1": 3,
+        "x2": 1,
+        "target": 7
+      },
+      {
+        "record_id": "r5",
+        "x1": 4,
+        "x2": 1,
+        "target": 9
+      },
+      {
+        "record_id": "r6",
+        "x1": 5,
+        "x2": 1,
+        "target": 11
+      }
+    ],
+    "splits": {
+      "train": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "validation": [
+        "r5"
+      ],
+      "test": [
+        "r6"
+      ]
+    },
+    "seed": 41
+  },
+  "expected_vs_actual": {
+    "feature_order": {
+      "expected": [
+        "x1",
+        "x2"
+      ],
+      "actual": [
+        "x1",
+        "x2"
+      ]
+    },
+    "train_mean_x1": {
+      "expected": 1.5,
+      "actual": 1.5
+    },
+    "train_std_x1": {
+      "expected": 1.118033988749895,
+      "actual": 1.118033988749895
+    },
+    "validation_X": {
+      "expected": [
+        [
+          2.23606797749979,
+          0.0
+        ]
+      ],
+      "actual": [
+        [
+          2.23606797749979,
+          0.0
+        ]
+      ]
+    },
+    "test_X": {
+      "expected": [
+        [
+          3.1304951684997055,
+          0.0
+        ]
+      ],
+      "actual": [
+        [
+          3.1304951684997055,
+          0.0
+        ]
+      ]
+    },
+    "contamination_rejection": {
+      "expected_rejected": true,
+      "actual_error": "Contamination detected: record_id 'r6' appears in multiple splits"
+    }
+  }
+}
