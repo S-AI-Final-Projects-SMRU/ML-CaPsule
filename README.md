@@ -968,3 +968,4 @@ Start with beginner-friendly projects, then move to intermediate and advanced on
 ## Course Labs
 
 - [R41-T005: Train-Only Numeric Preprocessing (Student performance (UCI) – regression)](course-labs/r41-t005/README.md)
+- [R41-T009: Tabular Interface Robustness (Kaggle house prices – feature engineering)](course-labs/r41-t009/README.md)
