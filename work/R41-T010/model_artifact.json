@@ -1,0 +1,21 @@
+{
+  "artifact_format": "json-only-no-pickle",
+  "bias": -2.228214699658741,
+  "feature_order": [
+    "x1",
+    "x2"
+  ],
+  "schema_version": "1.0",
+  "seed": 41,
+  "threshold": 0.5,
+  "training_summary": {
+    "balanced_train_count": 4,
+    "learning_rate": 0.25,
+    "steps": 200,
+    "train_record_count": 4
+  },
+  "weights": [
+    2.0208069069786823,
+    -2.2551427810276943
+  ]
+}

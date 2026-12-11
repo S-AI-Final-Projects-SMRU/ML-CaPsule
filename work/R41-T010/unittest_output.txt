@@ -1,0 +1,27 @@
+test_literal_fixture_and_before_after_reload_predictions_agree (test_model_io.TestSafeJsonModelSerializationAndInference.test_literal_fixture_and_before_after_reload_predictions_agree) ... FAIL
+test_rejects_schema_version_mismatch_untrusted_pickle_and_bad_inference_schema (test_model_io.TestSafeJsonModelSerializationAndInference.test_rejects_schema_version_mismatch_untrusted_pickle_and_bad_inference_schema) ... ok
+
+======================================================================
+FAIL: test_literal_fixture_and_before_after_reload_predictions_agree (test_model_io.TestSafeJsonModelSerializationAndInference.test_literal_fixture_and_before_after_reload_predictions_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/arnabsaha/ML-CaPsule/course-labs/r41-t010/test_model_io.py", line 38, in test_literal_fixture_and_before_after_reload_predictions_agree
+    self.assertEqual([r["predicted_label"] for r in res["after_test"]], [0, 1])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [1, 1] != [0, 1]
+
+First differing element 0:
+1
+0
+
+- [1, 1]
+?  ^
+
++ [0, 1]
+?  ^
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=1)
