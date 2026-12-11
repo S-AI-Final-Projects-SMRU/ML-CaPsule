@@ -1,0 +1,7 @@
+test_literal_fixture_and_reloaded_config_reconstructs_splits_and_predictions (test_config_pipeline.TestSerializableClassificationConfig.test_literal_fixture_and_reloaded_config_reconstructs_splits_and_predictions) ... ok
+test_rejects_unknown_fields_contradictory_settings_and_incompatible_shapes (test_config_pipeline.TestSerializableClassificationConfig.test_rejects_unknown_fields_contradictory_settings_and_incompatible_shapes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK

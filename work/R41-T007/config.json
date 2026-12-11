@@ -1,0 +1,30 @@
+{
+  "algorithm": {
+    "decision_feature": "x1",
+    "name": "threshold_classifier",
+    "threshold": 3.5,
+    "tie_break": 0
+  },
+  "feature_order": [
+    "x1",
+    "x2"
+  ],
+  "schema_version": "1.0",
+  "seed": 41,
+  "splits": {
+    "test": [
+      "rec-03",
+      "rec-07"
+    ],
+    "train": [
+      "rec-00",
+      "rec-01",
+      "rec-04",
+      "rec-05"
+    ],
+    "validation": [
+      "rec-02",
+      "rec-06"
+    ]
+  }
+}
