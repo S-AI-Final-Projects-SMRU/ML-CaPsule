@@ -1,0 +1,8 @@
+test_correct_prediction_is_excluded_from_error_report (test_error_analysis.TestMovingAverageErrorAnalysis.test_correct_prediction_is_excluded_from_error_report) ... ok
+test_failure_cases_shuffled_splits_and_unknown_injection (test_error_analysis.TestMovingAverageErrorAnalysis.test_failure_cases_shuffled_splits_and_unknown_injection) ... ok
+test_literal_fixture_and_injected_wrong_prediction_report (test_error_analysis.TestMovingAverageErrorAnalysis.test_literal_fixture_and_injected_wrong_prediction_report) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
