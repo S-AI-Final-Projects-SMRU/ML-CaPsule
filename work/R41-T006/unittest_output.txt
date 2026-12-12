@@ -1,0 +1,7 @@
+test_failure_cases_caps_unfit_and_overlapping_splits (test_smoke_regression.TestBoundedRegressionSmokePipeline.test_failure_cases_caps_unfit_and_overlapping_splits) ... ok
+test_literal_fixture_and_bounded_smoke_run_outputs (test_smoke_regression.TestBoundedRegressionSmokePipeline.test_literal_fixture_and_bounded_smoke_run_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
