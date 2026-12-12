@@ -1,0 +1,110 @@
+{
+  "task_id": "R41-T006",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 6 rows are a deterministic formula fixture (target = 2*x1 + 1), NOT observations from the real Forest Fires dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "r1",
+        "x1": 0,
+        "x2": 1,
+        "target": 1
+      },
+      {
+        "record_id": "r2",
+        "x1": 1,
+        "x2": 1,
+        "target": 3
+      },
+      {
+        "record_id": "r3",
+        "x1": 2,
+        "x2": 1,
+        "target": 5
+      },
+      {
+        "record_id": "r4",
+        "x1": 3,
+        "x2": 1,
+        "target": 7
+      },
+      {
+        "record_id": "r5",
+        "x1": 4,
+        "x2": 1,
+        "target": 9
+      },
+      {
+        "record_id": "r6",
+        "x1": 5,
+        "x2": 1,
+        "target": 11
+      }
+    ],
+    "splits": {
+      "train": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "validation": [
+        "r5"
+      ],
+      "test": [
+        "r6"
+      ]
+    },
+    "update_steps": 10,
+    "learning_rate": 0.05,
+    "seed": 41
+  },
+  "expected_vs_actual": {
+    "model_label": "bounded_cpu_linear_gd_smoke_model (non-constant, 2-parameter linear regression)",
+    "is_constant_baseline": {
+      "expected": false,
+      "actual": false
+    },
+    "sample_count": {
+      "expected": 6,
+      "actual": 6
+    },
+    "step_count": {
+      "expected": 10,
+      "actual": 10
+    },
+    "train_prediction_shape": {
+      "expected": [
+        4
+      ],
+      "actual": [
+        4
+      ]
+    },
+    "validation_prediction_shape": {
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ]
+    },
+    "test_prediction_shape": {
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ]
+    },
+    "test_prediction_value": {
+      "expected": 11.037794422762948,
+      "actual": 11.037794422762948
+    },
+    "test_mse_loss": 0.0014284183919844485
+  }
+}
