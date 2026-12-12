@@ -85,7 +85,7 @@ class TestDeterministicSplitManifest(unittest.TestCase):
         non_chrono_splits = {
             "train": ["rec-00", "rec-01", "rec-02", "rec-07"],
             "validation": ["rec-04", "rec-05"],
-            "test": ["rec-06", "rec-03"],
+            "test": ["rec-03", "rec-06"],
         }
         with self.assertRaises(ValueError) as ctx:
             validate_split_manifest(ts_records, non_chrono_splits, enforce_chronological=True)

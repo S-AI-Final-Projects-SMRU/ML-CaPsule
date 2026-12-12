@@ -22,4 +22,4 @@ Each input record follows the schema `(record_id, group_id, x1, x2, label)` (wit
 ## How to Run Checks
 ```bash
 python3 -m unittest discover -s course-labs/r41-t002 -p "test_*.py" -v
-
+```

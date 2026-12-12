@@ -122,5 +122,6 @@
       "expected_rejected": true,
       "actual_error": "Group leakage detected between 'validation' and 'test': overlapping group_ids ['grp-2', 'grp-3']"
     }
-  }
+  },
+  "unittest_status": "OK"
 }
