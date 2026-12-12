@@ -1,0 +1,156 @@
+{
+  "task_id": "R41-T008",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 10 daily observations are deterministic synthetic test inputs, NOT observations from the real Air Passengers dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "d1",
+        "timestamp": "2026-01-01",
+        "value": 10
+      },
+      {
+        "record_id": "d2",
+        "timestamp": "2026-01-02",
+        "value": 12
+      },
+      {
+        "record_id": "d3",
+        "timestamp": "2026-01-03",
+        "value": 11
+      },
+      {
+        "record_id": "d4",
+        "timestamp": "2026-01-04",
+        "value": 13
+      },
+      {
+        "record_id": "d5",
+        "timestamp": "2026-01-05",
+        "value": 15
+      },
+      {
+        "record_id": "d6",
+        "timestamp": "2026-01-06",
+        "value": 14
+      },
+      {
+        "record_id": "d7",
+        "timestamp": "2026-01-07",
+        "value": 16
+      },
+      {
+        "record_id": "d8",
+        "timestamp": "2026-01-08",
+        "value": 18
+      },
+      {
+        "record_id": "d9",
+        "timestamp": "2026-01-09",
+        "value": 17
+      },
+      {
+        "record_id": "d10",
+        "timestamp": "2026-01-10",
+        "value": 19
+      }
+    ],
+    "splits": {
+      "train": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "validation": [
+        "d7",
+        "d8"
+      ],
+      "test": [
+        "d9",
+        "d10"
+      ]
+    },
+    "window": 3,
+    "injected_errors": {
+      "d10": 99.0
+    },
+    "seed": 41
+  },
+  "expected_vs_actual": {
+    "total_error_count": {
+      "expected": 4,
+      "actual": 4
+    },
+    "counts_by_category": {
+      "expected": {
+        "injected_test_error": 1,
+        "lag_underprediction": 3,
+        "lag_overprediction": 0
+      },
+      "actual": {
+        "injected_test_error": 1,
+        "lag_underprediction": 3,
+        "lag_overprediction": 0
+      }
+    },
+    "injected_d10_entry": {
+      "expected": {
+        "record_id": "d10",
+        "expected_value": 19.0,
+        "predicted_value": 99.0,
+        "reason_category": "injected_test_error"
+      },
+      "actual": {
+        "record_id": "d10",
+        "expected_value": 19.0,
+        "predicted_value": 99.0,
+        "reason_category": "injected_test_error"
+      }
+    },
+    "detailed_error_rows": [
+      {
+        "record_id": "d7",
+        "split": "validation",
+        "expected_value": 16.0,
+        "predicted_value": 14.0,
+        "signed_error": -2.0,
+        "abs_error": 2.0,
+        "reason_category": "lag_underprediction"
+      },
+      {
+        "record_id": "d8",
+        "split": "validation",
+        "expected_value": 18.0,
+        "predicted_value": 15.0,
+        "signed_error": -3.0,
+        "abs_error": 3.0,
+        "reason_category": "lag_underprediction"
+      },
+      {
+        "record_id": "d9",
+        "split": "test",
+        "expected_value": 17.0,
+        "predicted_value": 16.0,
+        "signed_error": -1.0,
+        "abs_error": 1.0,
+        "reason_category": "lag_underprediction"
+      },
+      {
+        "record_id": "d10",
+        "split": "test",
+        "expected_value": 19.0,
+        "predicted_value": 99.0,
+        "signed_error": 80.0,
+        "abs_error": 80.0,
+        "reason_category": "injected_test_error"
+      }
+    ]
+  }
+}

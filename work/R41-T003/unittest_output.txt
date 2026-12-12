@@ -1,0 +1,8 @@
+test_baseline_parameters_ignore_heldout_labels (test_baseline.TestMajorityClassBaseline.test_baseline_parameters_ignore_heldout_labels) ... ok
+test_failure_cases_unfit_empty_or_overlapping_splits (test_baseline.TestMajorityClassBaseline.test_failure_cases_unfit_empty_or_overlapping_splits) ... ok
+test_literal_fixture_and_majority_baseline_predictions (test_baseline.TestMajorityClassBaseline.test_literal_fixture_and_majority_baseline_predictions) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
