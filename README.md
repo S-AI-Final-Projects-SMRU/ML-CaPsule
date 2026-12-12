@@ -967,6 +967,7 @@ Start with beginner-friendly projects, then move to intermediate and advanced on
 
 ## Course Labs
 
+- [R41-T004: Evaluation Metric Verification (Pokemon stats – legendary classifier)](course-labs/r41-t004/README.md)
 - [R41-T006: Bounded CPU Regression Smoke Test (Forest fires – regression)](course-labs/r41-t006/README.md)
 - [R41-T005: Train-Only Numeric Preprocessing (Student performance (UCI) – regression)](course-labs/r41-t005/README.md)
 - [R41-T008: Moving-Average Forecast Error Analysis (Air passengers – moving-average forecast)](course-labs/r41-t008/README.md)
