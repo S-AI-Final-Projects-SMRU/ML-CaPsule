@@ -1,0 +1,164 @@
+{
+  "task_id": "R41-T001",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 8 rows are deterministic synthetic test inputs, NOT observations from the real IPL matches dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "valid_fixture": [
+      {
+        "record_id": "rec-00",
+        "group_id": "grp-0",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-01",
+        "group_id": "grp-1",
+        "x1": 1,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-02",
+        "group_id": "grp-2",
+        "x1": 2,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-03",
+        "group_id": "grp-3",
+        "x1": 3,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-04",
+        "group_id": "grp-0",
+        "x1": 4,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-05",
+        "group_id": "grp-1",
+        "x1": 5,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-06",
+        "group_id": "grp-2",
+        "x1": 6,
+        "x2": 1,
+        "label": 1
+      },
+      {
+        "record_id": "rec-07",
+        "group_id": "grp-3",
+        "x1": 7,
+        "x2": 1,
+        "label": 1
+      }
+    ],
+    "stratified_split": {
+      "train": [
+        "rec-00",
+        "rec-01",
+        "rec-04",
+        "rec-05"
+      ],
+      "validation": [
+        "rec-02",
+        "rec-06"
+      ],
+      "test": [
+        "rec-03",
+        "rec-07"
+      ]
+    },
+    "invalid_probe": [
+      {
+        "group_id": "grp-0",
+        "x1": "bad",
+        "x2": [
+          [
+            1
+          ]
+        ],
+        "label": 2
+      },
+      {
+        "record_id": "rec-00",
+        "group_id": "grp-0",
+        "x1": 0,
+        "x2": 1,
+        "label": 0
+      },
+      {
+        "record_id": "rec-00",
+        "group_id": "grp-1",
+        "x1": 1,
+        "x2": 1,
+        "label": 1
+      }
+    ]
+  },
+  "expected_vs_actual": {
+    "valid_fixture": {
+      "expected": {
+        "valid": true,
+        "total_records": 8,
+        "error_count": 0
+      },
+      "actual": {
+        "valid": true,
+        "total_records": 8,
+        "error_count": 0
+      }
+    },
+    "invalid_probe": {
+      "expected": {
+        "valid": false,
+        "total_records": 3,
+        "error_count": 5
+      },
+      "actual": {
+        "valid": false,
+        "total_records": 3,
+        "error_count": 5,
+        "errors": [
+          {
+            "record_id": "<missing-id-row-0>",
+            "field": "record_id",
+            "reason": "Missing required record_id"
+          },
+          {
+            "record_id": "<missing-id-row-0>",
+            "field": "x1",
+            "reason": "Malformed numeric data in 'x1': expected finite int/float, got str ('bad')"
+          },
+          {
+            "record_id": "<missing-id-row-0>",
+            "field": "x2",
+            "reason": "Malformed numeric data in 'x2': expected finite int/float, got list ([[1]])"
+          },
+          {
+            "record_id": "<missing-id-row-0>",
+            "field": "label",
+            "reason": "Malformed label: expected binary int 0 or 1, got int (2)"
+          },
+          {
+            "record_id": "rec-00",
+            "field": "record_id",
+            "reason": "Duplicate record_id 'rec-00'"
+          }
+        ]
+      }
+    }
+  }
+}

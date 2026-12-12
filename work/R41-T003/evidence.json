@@ -1,0 +1,82 @@
+{
+  "task_id": "R41-T003",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 6 fictional records are a pipeline fixture, NOT observations from the real SMS Spam Collection corpus.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "t1",
+        "text": "red apple",
+        "label": 1
+      },
+      {
+        "record_id": "t2",
+        "text": "green apple",
+        "label": 1
+      },
+      {
+        "record_id": "t3",
+        "text": "blue sky",
+        "label": 0
+      },
+      {
+        "record_id": "t4",
+        "text": "dark sky",
+        "label": 0
+      },
+      {
+        "record_id": "t5",
+        "text": "red fruit",
+        "label": 1
+      },
+      {
+        "record_id": "t6",
+        "text": "blue cloud",
+        "label": 0
+      }
+    ],
+    "splits": {
+      "train": [
+        "t1",
+        "t2",
+        "t3"
+      ],
+      "validation": [
+        "t4"
+      ],
+      "test": [
+        "t5",
+        "t6"
+      ]
+    },
+    "seed": 41
+  },
+  "expected_vs_actual": {
+    "learned_majority_label": {
+      "expected": 1,
+      "actual": 1
+    },
+    "validation_accuracy": {
+      "expected": 0.0,
+      "actual": 0.0
+    },
+    "test_predictions": {
+      "expected": [
+        1,
+        1
+      ],
+      "actual": [
+        1,
+        1
+      ]
+    },
+    "test_accuracy": {
+      "expected": 0.5,
+      "actual": 0.5
+    }
+  }
+}

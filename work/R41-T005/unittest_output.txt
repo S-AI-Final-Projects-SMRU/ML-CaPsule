@@ -1,0 +1,8 @@
+test_deliberate_contamination_and_unfit_calls_are_rejected (test_preprocess.TestTrainOnlyNumericPreprocessor.test_deliberate_contamination_and_unfit_calls_are_rejected) ... ok
+test_literal_fixture_formula_and_transformed_values_dtype_shape (test_preprocess.TestTrainOnlyNumericPreprocessor.test_literal_fixture_formula_and_transformed_values_dtype_shape) ... ok
+test_transform_cannot_fit_or_mutate_parameters_from_heldout_input (test_preprocess.TestTrainOnlyNumericPreprocessor.test_transform_cannot_fit_or_mutate_parameters_from_heldout_input) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
