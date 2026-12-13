@@ -1,0 +1,90 @@
+{
+  "task_id": "R41-T009",
+  "dataset_notice": "SYNTHETIC PIPELINE VERIFICATION ONLY: These 6 rows are a deterministic formula fixture (target = 2*x1 + 1), NOT observations from the real Kaggle House Prices dataset.",
+  "tool_versions": {
+    "python": "3.14.7",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "test_runner": "unittest (stdlib)"
+  },
+  "inputs": {
+    "synthetic_fixture": [
+      {
+        "record_id": "r1",
+        "x1": 0,
+        "x2": 1,
+        "target": 1
+      },
+      {
+        "record_id": "r2",
+        "x1": 1,
+        "x2": 1,
+        "target": 3
+      },
+      {
+        "record_id": "r3",
+        "x1": 2,
+        "x2": 1,
+        "target": 5
+      },
+      {
+        "record_id": "r4",
+        "x1": 3,
+        "x2": 1,
+        "target": 7
+      },
+      {
+        "record_id": "r5",
+        "x1": 4,
+        "x2": 1,
+        "target": 9
+      },
+      {
+        "record_id": "r6",
+        "x1": 5,
+        "x2": 1,
+        "target": 11
+      }
+    ],
+    "permuted_record_order": [
+      "r6",
+      "r3",
+      "r1",
+      "r5",
+      "r2",
+      "r4"
+    ],
+    "splits": {
+      "train": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "validation": [
+        "r5"
+      ],
+      "test": [
+        "r6"
+      ]
+    },
+    "seed": 41
+  },
+  "expected_vs_actual": {
+    "permuted_matches_baseline_after_id_alignment": {
+      "expected": true,
+      "actual": true
+    },
+    "validation_r5_prediction": {
+      "expected": 9.0,
+      "actual": 9.0
+    },
+    "test_r6_prediction": {
+      "expected": 11.0,
+      "actual": 11.0
+    },
+    "missing_field_rejection": {
+      "expected_rejected": true,
+      "actual_error": "Missing required field(s) ['x2'] in record {'record_id': 'r3', 'x1': 2, 'target': 5}"
+    }
+  }
+}
